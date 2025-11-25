@@ -1,0 +1,91 @@
+despesas = {}
+
+contador_id = 1
+
+while True:
+    print("===============================")
+    print("    Gerenciador de Despesas        ")
+    print("===============================")
+    print("[1] - Listar Despesas ")
+    print("[2] - Cadastrar Despesa ")
+    print("[3] - Editar Despesa ")
+    print("[4] - Excluir Despesa ")
+    print("[5] - Sair ")
+    print("===============================")
+    
+    opcao = input("Escolha uma opção: ")
+    
+    
+    if opcao == "1":
+        if not despesas:
+            print("Nenhuma despesa cadastrada.")
+        else:
+            for id, despesa in despesas.items():
+                print(f"ID: {id}")
+                print(f"- {despesa['titulo']}")
+                print(f"Valor: R$ {despesa['valor']:.2f}")
+                print(f"Descrição: {despesa['descricao']}")
+                print("-------------------------------")
+    
+    elif opcao == "2":
+        titulo = input("Digite o título da despesa: ")
+        valor = float(input("Digite o valor da despesa: "))
+        descricao = input("Digite a descrição da despesa: ")
+        
+        despesas[contador_id] = {
+            "titulo": titulo,
+            "valor": valor,
+            "descricao": descricao
+        }
+        contador_id += 1
+        print("Despesa cadastrada com sucesso!")
+
+    elif opcao == "3":
+        if not despesas:
+            print("Nenhuma despesa cadastrada para editar.")
+        else:
+            for id, despesa in despesas.items():
+                print(f"ID: {id}, Título: {despesa['titulo']}, Valor: {despesa['valor']}, Descrição: {despesa['descricao']}")
+
+            id = int(input("Digite o ID da despesa que deseja editar: "))
+
+            if id in despesas:
+                titulo = input("Digite o novo título da despesa: ")
+                valor = float(input("Digite o novo valor da despesa: "))
+                descricao = input("Digite a nova descrição da despesa: ")
+
+                despesas[id] = {
+                    "titulo": titulo,
+                    "valor": valor,
+                    "descricao": descricao
+                }
+                print("Despesa editada com sucesso!")
+
+            else:
+                print("ID de despesa inválido.")
+
+    elif opcao == "4":
+        if not despesas:
+            print("Nenhuma despesa cadastrada para excluir.")
+        else:
+            for id, despesa in despesas.items():
+                print(f"ID: {id}, Título: {despesa['titulo']}, Valor: {despesa['valor']}, Descrição: {despesa['descricao']}")
+
+            id = int(input("Digite o ID da despesa que deseja excluir: "))
+
+            if id in despesas:
+                del despesas[id]
+                print("Despesa excluída com sucesso!")
+            else:
+                print("ID de despesa inválido.")
+
+    elif opcao == "5":
+        print("Saindo do gerenciador de despesas. Até mais!")
+        break
+    else:
+        print("Opção inválida. Tente novamente.")
+
+
+
+   
+
